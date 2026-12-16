@@ -200,9 +200,10 @@ class _TripMapState extends State<TripMap> {
               ),
           ],
         ),
-        RichAttributionWidget(
-          alignment: AttributionAlignment.bottomLeft,
-          attributions: [TextSourceAttribution('OpenStreetMap contributors')],
+        ExpandableAttributionLayer(
+          alignment: Alignment.bottomLeft,
+          expandedBuilder: (context) =>
+              const Text('© OpenStreetMap contributors'),
         ),
       ],
     );
