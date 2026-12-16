@@ -68,6 +68,24 @@ class ReleaseNote {
 /// back into the last one.
 final releaseNotes = <ReleaseNote>[
   ReleaseNote(
+    version: '1.0.0-beta.12',
+    date: DateTime.utc(2026, 12, 16),
+    headline:
+        'A proper MilePost app icon, and fresher internals under the hood.',
+    highlights: [
+      ReleaseChange(
+        'A proper app icon',
+        'MilePost replaces the default Flutter placeholder on your home '
+            'screen and app drawer with its own badge, so you can spot it '
+            'in a glance between deliveries.',
+      ),
+    ],
+    minor: [
+      'Updated notification and core packages to keep background alerts and '
+          'platform integration running cleanly.',
+    ],
+  ),
+  ReleaseNote(
     version: '1.0.0-beta.11',
     date: DateTime.utc(2026, 8, 13),
     headline: 'The live map keeps up with the van.',

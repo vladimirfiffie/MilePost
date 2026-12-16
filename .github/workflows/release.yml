@@ -58,13 +58,11 @@ jobs:
           esac
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
-          # Only hyphenated tags (v0.4.0-beta.1) are prereleases. A plain
-          # vX.Y.Z is a full release, so GitHub gives it the "Latest" badge —
-          # marking everything prerelease leaves /releases/latest a 404 and
-          # the releases page looking like a bare list of tags.
+          # Any tag with a hyphen (e.g. v1.0.0-beta.1) is a prerelease. A plain
+          # vX.Y.Z is a full release, so GitHub gives it the "Latest" badge.
           case "$TAG" in
-            *-) echo "prerelease=true"  >> "$GITHUB_OUTPUT" ;;
-            *)  echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+            *-*) echo "prerelease=true"  >> "$GITHUB_OUTPUT" ;;
+            *)   echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
           esac
 
           # A branch push only releases a version that hasn't shipped. Without

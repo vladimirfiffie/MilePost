@@ -91,6 +91,7 @@ jobs:
 
       - name: Collect APKs
         run: |
+          set -euo pipefail
           mkdir -p dist
           label="${GITHUB_SHA::7}"
           for abi in armeabi-v7a arm64-v8a x86_64; do
